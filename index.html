@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos ご提案｜獲得型記事LP テンプレート制作</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#121212;
+    --paper:#FFFBF2;
+    --red:#FF4136;
+    --yellow:#FFC700;
+    --teal:#00A896;
+    --gray:#6b6b6b;
+    --line:#2a2a2a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;
+    background:var(--paper);
+    color:var(--black);
+    line-height:1.8;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:"Noto Sans JP",sans-serif;
+    font-weight:900;
+    letter-spacing:.02em;
+  }
+  .en{
+    font-family:"Archivo Black","Noto Sans JP",sans-serif;
+  }
+  img{display:none;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+  .mark{
+    background:linear-gradient(180deg, transparent 60%, var(--yellow) 60%);
+    padding:0 2px;
+  }
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--black);
+    color:var(--paper);
+    font-size:.78rem;
+    font-weight:700;
+    padding:7px 16px;
+    border-radius:100px;
+    letter-spacing:.08em;
+  }
+  .badge::before{
+    content:"";
+    width:7px;height:7px;border-radius:50%;
+    background:var(--red);
+    box-shadow:0 0 0 3px rgba(255,65,54,.25);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:var(--black);
+    color:var(--paper);
+    padding:110px 0 90px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-20%;right:-10%;
+    width:620px;height:620px;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(255,65,54,.55), transparent 60%),
+      radial-gradient(circle at 70% 70%, rgba(255,199,0,.35), transparent 60%);
+    filter:blur(10px);
+    transform:rotate(12deg);
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    left:0;bottom:0;
+    width:100%;height:160px;
+    background:repeating-linear-gradient(
+      -45deg,
+      rgba(255,199,0,.12) 0 22px,
+      transparent 22px 44px
+    );
+  }
+  .hero-inner{
+    position:relative;z-index:2;
+    display:grid;
+    grid-template-columns:1.2fr 0.9fr;
+    gap:40px;
+    align-items:center;
+  }
+  .hero p.lead{
+    margin-top:22px;
+    color:#d7d3c6;
+    font-size:1.02rem;
+    max-width:460px;
+  }
+  .hero h1{
+    margin-top:18px;
+    font-size:clamp(2.1rem, 5vw, 3.4rem);
+    line-height:1.35;
+  }
+  .hero h1 span.hi{
+    color:var(--yellow);
+  }
+  .hero-sub{
+    margin-top:30px;
+    font-size:.9rem;
+    color:#9c9893;
+  }
+  .hero-sub b{color:var(--paper);}
+
+  /* --- mock LP preview --- */
+  .mock-frame{
+    background:#1b1b1b;
+    border:1px solid #333;
+    border-radius:18px;
+    padding:14px;
+    box-shadow:0 30px 60px rgba(0,0,0,.5);
+  }
+  .mock-dots{display:flex;gap:6px;margin-bottom:10px;}
+  .mock-dots span{width:9px;height:9px;border-radius:50%;background:#444;}
+  .mock-screen{
+    background:var(--paper);
+    border-radius:10px;
+    padding:18px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .mock-eyebrow{
+    background:var(--red);color:#fff;font-size:.6rem;font-weight:900;
+    display:inline-block;padding:4px 10px;border-radius:4px;width:fit-content;
+  }
+  .mock-title{
+    height:14px;width:85%;background:var(--black);border-radius:3px;
+  }
+  .mock-title.short{width:55%;}
+  .mock-sub{height:8px;width:70%;background:#cfcabc;border-radius:3px;}
+  .mock-cta{
+    margin-top:4px;
+    background:linear-gradient(90deg,var(--red),#ff7a6e);
+    color:#fff;text-align:center;font-weight:900;font-size:.75rem;
+    padding:10px;border-radius:30px;
+    box-shadow:0 6px 14px rgba(255,65,54,.4);
+  }
+  .mock-row{display:flex;gap:8px;}
+  .mock-chip{
+    flex:1;background:#eee7d8;border:1px dashed #bcb49e;border-radius:6px;
+    height:46px;
+  }
+  .mock-stars{color:var(--yellow);font-size:.7rem;letter-spacing:2px;}
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:90px 0;}
+  .kicker{
+    display:flex;align-items:center;gap:12px;
+    font-size:.8rem;font-weight:700;color:var(--gray);
+    letter-spacing:.14em;text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  .kicker::before{
+    content:"";display:block;width:34px;height:2px;background:var(--red);
+  }
+  .sec-title{font-size:clamp(1.5rem,3.4vw,2.2rem);max-width:720px;}
+  .sec-lead{margin-top:18px;color:#44423f;max-width:640px;font-size:.98rem;}
+
+  /* ---------- UNDERSTANDING ---------- */
+  .understand{background:var(--paper);}
+  .u-grid{
+    margin-top:50px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .u-card{
+    background:#fff;
+    border:1px solid #e7e1d2;
+    border-radius:14px;
+    padding:28px 24px;
+    position:relative;
+  }
+  .u-card .num{
+    font-family:"Archivo Black";
+    font-size:2.2rem;
+    color:#ece6d6;
+    -webkit-text-stroke:1px #d8cfb5;
+    line-height:1;
+  }
+  .u-card h3{
+    margin-top:10px;
+    font-size:1.02rem;
+  }
+  .u-card p{
+    margin-top:10px;
+    font-size:.88rem;
+    color:#54514c;
+  }
+
+  /* ---------- VALUE ---------- */
+  .value{
+    background:var(--black);
+    color:var(--paper);
+    position:relative;
+  }
+  .value .kicker{color:#a9a49a;}
+  .value .kicker::before{background:var(--yellow);}
+  .value .sec-title{color:#fff;}
+  .value .sec-lead{color:#bdb8ab;}
+  .v-grid{
+    margin-top:52px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:22px;
+  }
+  .v-card{
+    background:#1b1b1b;
+    border:1px solid #2d2d2d;
+    border-radius:16px;
+    padding:30px;
+    transition:transform .25s ease, border-color .25s ease;
+  }
+  .v-card:hover{
+    transform:translateY(-4px);
+    border-color:var(--red);
+  }
+  .v-tag{
+    display:inline-block;
+    font-size:.68rem;font-weight:700;
+    color:var(--black);
+    background:var(--yellow);
+    padding:3px 10px;border-radius:4px;
+    margin-bottom:14px;
+  }
+  .v-card h3{font-size:1.12rem;color:#fff;}
+  .v-card p{margin-top:10px;font-size:.88rem;color:#b9b4a9;}
+  .v-card.full{grid-column:1/-1;display:flex;align-items:center;gap:30px;}
+  .v-card.full .v-text{flex:1;}
+  .v-fake{
+    flex:0 0 220px;
+    background:#111;border:1px solid #333;border-radius:10px;
+    padding:14px;font-size:.7rem;color:#8a8577;
+  }
+  .v-fake .bar{height:8px;background:#333;border-radius:3px;margin-bottom:8px;}
+  .v-fake .bar.r{background:var(--red);width:60%;}
+  .v-fake .bar.y{background:var(--yellow);width:40%;}
+  .v-fake .bar.t{background:var(--teal);width:75%;}
+
+  /* ---------- FLOW ---------- */
+  .flow{background:var(--paper);}
+  .flow-track{
+    margin-top:56px;
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:16px;
+  }
+  .flow-step{
+    position:relative;
+    background:#fff;
+    border:1px solid #e7e1d2;
+    border-radius:14px;
+    padding:26px 18px 22px;
+  }
+  .flow-step::after{
+    content:"→";
+    position:absolute;
+    right:-22px;top:50%;transform:translateY(-50%);
+    color:#cfc8b4;font-size:1.2rem;
+  }
+  .flow-step:last-child::after{display:none;}
+  .flow-step .en{
+    font-size:1.6rem;color:var(--red);
+  }
+  .flow-step h4{
+    margin-top:10px;font-size:.92rem;font-weight:700;
+  }
+  .flow-step p{
+    margin-top:8px;font-size:.78rem;color:#5a564f;
+  }
+  .flow-note{
+    margin-top:34px;
+    display:flex;align-items:center;gap:14px;
+    background:#fff4dc;
+    border:1px solid #f1d98f;
+    padding:16px 20px;
+    border-radius:10px;
+    font-size:.86rem;
+  }
+  .flow-note b{color:#9a6a00;}
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    background:linear-gradient(135deg,#1a1a1a,#0c0c0c 60%);
+    color:var(--paper);
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .closing::before{
+    content:"";
+    position:absolute;
+    width:800px;height:800px;
+    background:radial-gradient(circle, rgba(255,65,54,.25), transparent 65%);
+    top:-300px;left:50%;transform:translateX(-50%);
+  }
+  .closing-inner{position:relative;z-index:2;}
+  .closing h2{
+    font-size:clamp(1.6rem,4vw,2.5rem);
+    max-width:720px;margin:0 auto;
+  }
+  .closing p{
+    margin:22px auto 0;
+    max-width:520px;
+    color:#c9c4b8;
+    font-size:.94rem;
+  }
+  .cta-btn{
+    display:inline-block;
+    margin-top:36px;
+    background:linear-gradient(90deg,var(--red),#ff7a6e);
+    color:#fff;font-weight:900;font-size:1rem;
+    padding:18px 48px;border-radius:50px;
+    box-shadow:0 10px 30px rgba(255,65,54,.4);
+    letter-spacing:.04em;
+  }
+  .closing-foot{
+    margin-top:46px;
+    font-size:.78rem;color:#787468;
+    border-top:1px solid #2a2a2a;
+    padding-top:22px;
+  }
+
+  @media (max-width:860px){
+    .hero-inner{grid-template-columns:1fr;}
+    .u-grid{grid-template-columns:1fr;}
+    .v-grid{grid-template-columns:1fr;}
+    .v-card.full{flex-direction:column;}
+    .flow-track{grid-template-columns:1fr;}
+    .flow-step::after{content:"↓";right:auto;top:auto;bottom:-20px;left:50%;transform:translateX(-50%);}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="badge">KAIROS PROPOSAL / 獲得型記事LP テンプレート制作</span>
+      <h1>“読ませて、落とす。”<br>を<span class="hi">量産できる型</span>にする。</h1>
+      <p class="lead">
+        アフィリエイト・獲得型の記事広告は、1本のクオリティではなく
+        “量と速度を保ったまま質を揃える仕組み” が勝負を分けます。
+        Kairosは、LUCENA株式会社様の記事LP制作を支える
+        <span class="mark">再現性のあるテンプレート</span>をご提案します。
+      </p>
+      <div class="hero-sub">
+        <b>LUCENA株式会社</b> 様 ご提案資料　|　Web制作・システム開発 Kairos
+      </div>
+    </div>
+
+    <div class="mock-frame">
+      <div class="mock-dots"><span></span><span></span><span></span></div>
+      <div class="mock-screen">
+        <span class="mock-eyebrow">PR / 編集部調べ</span>
+        <div class="mock-title"></div>
+        <div class="mock-title short"></div>
+        <div class="mock-sub"></div>
+        <div class="mock-stars">★★★★★ 口コミ多数</div>
+        <div class="mock-row">
+          <div class="mock-chip"></div>
+          <div class="mock-chip"></div>
+          <div class="mock-chip"></div>
+        </div>
+        <div class="mock-cta">今すぐ公式サイトをチェック ▶</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="understand">
+  <div class="wrap">
+    <div class="kicker">UNDERSTANDING</div>
+    <h2 class="sec-title">量産するほど、クオリティが揺れていませんか？</h2>
+    <p class="sec-lead">
+      広告代理店として複数クライアント・複数ジャンルの記事LPを回す中で、
+      「毎回ワイヤーから相談」「デザイナー・ライターごとに仕上がりが違う」
+      「攻めたトンマナの線引きが曖昧」——
+      こうした“型の不在”は、入稿スピードとCVRの両方を鈍らせます。
+    </p>
+
+    <div class="u-grid">
+      <div class="u-card">
+        <div class="num en">01</div>
+        <h3>ワイヤー・ラフ案が毎回ゼロから</h3>
+        <p>素材（画像・文章）は揃っているのに、構成設計から相談が必要で初速が遅い。</p>
+      </div>
+      <div class="u-card">
+        <div class="num en">02</div>
+        <h3>“攻めたLP”の加減が属人化</h3>
+        <p>煽り・訴求の強さは出したいが、媒体審査や炎上リスクとの綱引きが担当者任せになっている。</p>
+      </div>
+      <div class="u-card">
+        <div class="num en">03</div>
+        <h3>12月納期、以降も続く運用</h3>
+        <p>単発の完成物ではなく、差し替え・量産を前提にした“使い回せる型”が必要。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="value">
+  <div class="wrap">
+    <div class="kicker">VALUE / Kairosが提供できること</div>
+    <h2 class="sec-title">1本のLPではなく、<br>“量産できる型”を納品します。</h2>
+    <p class="sec-lead">
+      デザインだけ・コーディングだけで終わらせず、構成設計から実装・運用まで
+      一気通貫でテンプレート化するのがKairosの強みです。
+    </p>
+
+    <div class="v-grid">
+      <div class="v-card">
+        <span class="v-tag">STRUCTURE</span>
+        <h3>CVR逆算のセクション設計</h3>
+        <p>共感→ベネフィット→実績・口コミ→不安払拭→CTAという獲得型の王道構成を、御社の案件ジャンルに合わせて型化します。</p>
+      </div>
+      <div class="v-card">
+        <span class="v-tag">DESIGN</span>
+        <h3>“攻めたトンマナ”の体系化</h3>
+        <p>強い配色・煽りバッジ・吹き出し・比較表など、よく見る“刺さる記事LP”の意匠をパーツ単位で整理し、使い回せる状態にします。</p>
+      </div>
+      <div class="v-card">
+        <span class="v-tag">TEMPLATE</span>
+        <h3>差し替え前提のコーディング</h3>
+        <p>画像・文章・CTA文言だけで量産展開できるよう、セクション単位で可変・複製しやすいマークアップで構築します。</p>
+      </div>
+      <div class="v-card">
+        <span class="v-tag">SPEED</span>
+        <h3>12月納期からの逆算進行</h3>
+        <p>ワイヤー不在からのスタートでも、短い往復回数で合意形成できる進め方をご用意します。</p>
+      </div>
+
+      <div class="v-card full">
+        <div class="v-text">
+          <span class="v-tag">EXTENSIBLE</span>
+          <h3>継続展開を見据えた拡張性</h3>
+          <p>今回限りの単発制作ではなく、ジャンル違い・訴求違いのバリエーション展開や、
+          他のワーカー・デザイナーでも扱える運用ドキュメントまで見据えてお作りします。</p>
+        </div>
+        <div class="v-fake">
+          <div class="bar r"></div>
+          <div class="bar y"></div>
+          <div class="bar t"></div>
+          <div class="bar r" style="width:30%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flow">
+  <div class="wrap">
+    <div class="kicker">PROCESS</div>
+    <h2 class="sec-title">進め方・スケジュールイメージ</h2>
+    <p class="sec-lead">
+      ワイヤー・ラフ案は一緒に作るところから始められます。
+      12月中納期を軸に、以下のステップでご提案します（詳細日程は別途相談可）。
+    </p>
+
+    <div class="flow-track">
+      <div class="flow-step">
+        <div class="en">01</div>
+        <h4>ヒアリング</h4>
+        <p>対象ジャンル・訴求軸・既存素材の確認、攻めたLPのトンマナすり合わせ。</p>
+      </div>
+      <div class="flow-step">
+        <div class="en">02</div>
+        <h4>構成提案</h4>
+        <p>セクション構成・ワイヤーラフを複数パターンで提示。</p>
+      </div>
+      <div class="flow-step">
+        <div class="en">03</div>
+        <h4>デザイン</h4>
+        <p>テンプレート化を前提にしたパーツ単位のビジュアル制作。</p>
+      </div>
+      <div class="flow-step">
+        <div class="en">04</div>
+        <h4>実装</h4>
+        <p>差し替え・量産しやすいコーディングで構築、既存サーバーへ反映。</p>
+      </div>
+      <div class="flow-step">
+        <div class="en">05</div>
+        <h4>納品・運用</h4>
+        <p>テンプレート利用マニュアルを添えて納品。継続のご相談も歓迎です。</p>
+      </div>
+    </div>
+
+    <div class="flow-note">
+      <span>💡</span>
+      <div><b>単発でも、継続でも。</b> まずはテンプレート1種から着手し、反応を見ながら展開本数を増やす進め方もご相談いただけます。</div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap closing-inner">
+    <h2>まずは、構成とトンマナのすり合わせから<br>始めませんか。</h2>
+    <p>
+      ワイヤー・ラフ案がない状態からのご相談、大歓迎です。
+      御社の訴求軸と素材を拝見したうえで、具体的なお見積もりとスケジュールをご提示します。
+    </p>
+    <a href="#" class="cta-btn">Kairosに相談・見積もりを依頼する</a>
+    <div class="closing-foot">
+      Kairos — Web制作・システム開発チーム　｜　本提案は LUCENA株式会社 様向けに作成しています
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
